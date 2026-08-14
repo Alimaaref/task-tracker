@@ -1,0 +1,118 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'poppins';
+}
+
+body{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #EAEFEF   ;
+}
+
+h1 {
+    font-size: 2rem;
+    margin: 20px 10px;
+    text-wrap: nowrap;
+    color: #333446;
+}
+
+.input-container{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 300px;
+    height: 50px;
+
+}
+
+.input{
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    border: 2px solid #B8CFCE;
+    padding: 5px;
+    
+}
+
+.input:focus{
+    outline: none;
+}
+
+.enter-btn{
+    position: absolute;
+    right: 6px;
+    top:50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    height: 40px;
+    width: 45px;
+    border-radius:7px;
+    border:none ;
+    background-color: #B8CFCE;
+    color: #333446;
+}
+
+.task-container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    margin-top: 30px;
+    
+    
+}
+
+.tasks{
+    background-color: transparent;
+    box-shadow: 1px 2px 1px  rgba(0, 0, 0, 0.2);
+    margin: 10px;
+    position: relative;
+    width: 400px;
+    height: 30px;
+}
+.checkbox{
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    
+    
+}
+.task-p{
+    position: absolute;
+    left: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: all 0.3s ease;
+
+}
+.delete-btn{
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 5px;
+    border: none;
+    background-color: #B8CFCE;
+    padding: 3px;
+    cursor: pointer;
+}
+
+.complete-task p {
+    text-decoration: line-through;
+    opacity: 0.6;
+    color: #999;
+
+}
+
+
+
+
+
+
