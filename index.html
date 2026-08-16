@@ -3,25 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
+        integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="style.css">
     <title>Task Tracker</title>
 </head>
 <body>
-    <h1>Enter Your Tasks To DO</h1>
-    <div class="input-container">
-        <input placeholder="Enter you task" class="input" type="text">
-        <button class="enter-btn">Enter</button>
-    </div>
-    <div class="task-container">
-        <div class="tasks">
-            <input class="checkbox" type="checkbox">
-            <p class="task-p">your first task #1</p>
-            <button class="delete-btn">delete</button>
+    <aside class="sidebar">
+        <nav>
+            <ul>
+                <li><a href="#">Tasks</a></li>
+                <li><a href="#">Pomodoro</a></li>
+                <li><a href="#">Analysis</a></li>
+
+            </ul>
+        </nav>
+    </aside>
+    <section class="hero">
+        <img src="images/bg.jpg" alt="">
+        <div class="hero-content">
+            <h1>DO IT NOW</h1>
+            <P>or regret it...</P>
         </div>
-        <div class="tasks " >
-            <input class="checkbox" type="checkbox">
-            <p class="task-p">your second task #2</p>
-            <button class="delete-btn">delete</button>
+    </section>
+    <div class="full-container">
+        <h1>Enter Your Tasks To DO</h1>
+        <div class="input-container">
+            <input placeholder="Enter you task" class="input" type="text">
+            <button class="enter-btn">Enter</button>
+        </div>
+        <div class="task-container">
+            <div class="tasks">
+                <input class="checkbox" type="checkbox">
+                <p class="task-p">your first task #1</p>
+                <button class="delete-btn"><i class="fas fa-trash"></i></button>
+            </div>
+            <div class="tasks " >
+                <input class="checkbox" type="checkbox">
+                <p class="task-p">your second task #2</p>
+                <button class="delete-btn"><i class="fas fa-trash"></i></button>
+            </div>
         </div>
     </div>
     

@@ -1,3 +1,7 @@
+/*:root{
+    --color-red:#f90f2e;
+}
+*/
 *{
     margin: 0;
     padding: 0;
@@ -6,17 +10,107 @@
 }
 
 body{
+    
+    background-color: #EAEFEF;
+    min-height: 100vh;
+    
+}
+
+.sidebar{
+    height: 100vh;
+    position: fixed;
+
+    width: 140px;
+    background-color: #7F8CAA;
+    left: 20px;
+    z-index: 1000;
+    
+}
+
+ .sidebar nav{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50% , -50%);
+    width: 100px;
+    
+    
+
+}
+
+.sidebar ul{
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
+    gap: 150px;
+    list-style: none;
+}
+
+.sidebar nav ul li a{
+    text-decoration: none;
+    color:white;
+}
+
+
+.hero {
     height: 100vh;
-    background-color: #EAEFEF   ;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero::after{
+    content: '';
+    position:absolute;
+    inset: 0;
+    background-color: rgba(72, 73, 110, 0.806);
+}
+
+.hero-content{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    z-index: 1;
+    text-align: center;
+}
+.hero-content h1{
+    font-size: 4rem;
+    color: white;
+}
+.hero-content p{
+    font-size: 1.1rem;
+    color: white;
+    margin-top: -2rem;
+    letter-spacing: 0.2rem;
+}
+
+
+.full-container {
+    margin:5px auto;
+    background-color: #B8CFCE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 600px;
+    min-height: 450px;
+    border-radius: 20px;
+    padding: 40px 0 10px;
+
 }
 
 h1 {
     font-size: 2rem;
-    margin: 20px 10px;
+    margin: -30px 10px 40px;
     text-wrap: nowrap;
     color: #333446;
 }
@@ -35,7 +129,7 @@ h1 {
     width: 100%;
     height: 100%;
     border-radius: 10px;
-    border: 2px solid #B8CFCE;
+    border: 2px solid #7F8CAA;
     padding: 5px;
     
 }
@@ -54,8 +148,8 @@ h1 {
     width: 45px;
     border-radius:7px;
     border:none ;
-    background-color: #B8CFCE;
-    color: #333446;
+    background-color: #7F8CAA;
+    color: #000;
 }
 
 .task-container{
@@ -70,7 +164,7 @@ h1 {
 
 .tasks{
     background-color: transparent;
-    box-shadow: 1px 2px 1px  rgba(0, 0, 0, 0.2);
+    box-shadow: 0px 3px 8px  rgba(0, 0, 0, 0.2);
     margin: 10px;
     position: relative;
     width: 400px;
@@ -78,7 +172,7 @@ h1 {
 }
 .checkbox{
     position: absolute;
-    left: 0;
+    left: 2px;
     top: 50%;
     transform: translateY(-50%);
     
@@ -99,9 +193,10 @@ h1 {
     transform: translateY(-50%);
     border-radius: 5px;
     border: none;
-    background-color: #B8CFCE;
+    background-color: #7F8CAA;
     padding: 3px;
     cursor: pointer;
+    color: #000;
 }
 
 .complete-task p {

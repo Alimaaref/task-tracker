@@ -34,7 +34,7 @@ function taskTracker(text){
     p.innerText = text
     const button = document.createElement('button')
     button.className = 'delete-btn'
-    button.innerText = 'delete'
+    button.innerHTML = '<i class="fas fa-trash"></i>'
     button.addEventListener('click', function() {
         this.parentElement.remove();
     });
