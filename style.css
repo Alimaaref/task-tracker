@@ -93,9 +93,15 @@ body{
     letter-spacing: 0.2rem;
 }
 
+#task-section{
+    height: 100vh;
+    background-color: wheat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-.full-container {
-    margin:5px auto;
+.task-main-container {
     background-color: #B8CFCE;
     display: flex;
     align-items: center;
@@ -203,8 +209,69 @@ h1 {
     text-decoration: line-through;
     opacity: 0.6;
     color: #999;
-
 }
+
+#pomodoro{
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: wheat;
+}
+
+.pomodoro-container{
+    width: 600px;
+    min-height: 450px;
+    background-color: #7F8CAA;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2rem;
+    border-radius: 10px;
+}
+
+.buttons{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.pomodoro-container h3{
+    font-size: 2rem;
+    color:  white;
+}
+
+.pomodoro-container hr{
+    width: 80%;
+    height: 5px;
+    background-color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+#time{
+    font-size: 3rem;
+    color:red;
+}
+
+.btn{
+ padding: 15px;
+ border: none;
+ box-shadow: 5px 5px  5px 1px rgba(0, 0, 0, 0.1);
+ color: white;
+ font-size: 15px;
+ background-color: #333446;
+ border-radius: 15px;
+ cursor: pointer;
+ transition: transform 0.3s ease;
+}
+.btn:hover{
+    transform: translateY(-5px);
+}
+
 
 
 

@@ -13,8 +13,8 @@
     <aside class="sidebar">
         <nav>
             <ul>
-                <li><a href="#">Tasks</a></li>
-                <li><a href="#">Pomodoro</a></li>
+                <li><a href="#task-section">Tasks</a></li>
+                <li><a href="#pomodoro">Pomodoro</a></li>
                 <li><a href="#">Analysis</a></li>
 
             </ul>
@@ -27,25 +27,39 @@
             <P>or regret it...</P>
         </div>
     </section>
-    <div class="full-container">
-        <h1>Enter Your Tasks To DO</h1>
-        <div class="input-container">
-            <input placeholder="Enter you task" class="input" type="text">
-            <button class="enter-btn">Enter</button>
-        </div>
-        <div class="task-container">
-            <div class="tasks">
-                <input class="checkbox" type="checkbox">
-                <p class="task-p">your first task #1</p>
-                <button class="delete-btn"><i class="fas fa-trash"></i></button>
+    <section id="task-section">
+        <div class="task-main-container">
+            <h1>Enter Your Tasks To DO</h1>
+            <div class="input-container">
+                <input placeholder="Enter you task" class="input" type="text">
+                <button class="enter-btn">Enter</button>
             </div>
-            <div class="tasks " >
-                <input class="checkbox" type="checkbox">
-                <p class="task-p">your second task #2</p>
-                <button class="delete-btn"><i class="fas fa-trash"></i></button>
+            <div class="task-container">
+                <div class="tasks">
+                    <input class="checkbox" type="checkbox">
+                    <p class="task-p">your first task #1</p>
+                    <button class="delete-btn"><i class="fas fa-trash"></i></button>
+                </div>
+                <div class="tasks " >
+                    <input class="checkbox" type="checkbox">
+                    <p class="task-p">your second task #2</p>
+                    <button class="delete-btn"><i class="fas fa-trash"></i></button>
+                </div>
             </div>
         </div>
-    </div>
+    </section>
+    <section id="pomodoro">
+        <div class="pomodoro-container">
+            <h3>This is POMODORO</h3>
+            <hr>
+            <span id="time">25:00</span>
+            <div class="buttons">
+                <button class="btn" id="Start">Start</button>
+                <button class="btn" id="Stop">Stop</button>
+                <button class="btn" id="Reset">Reset</button>
+            </div>
+        </div>
+    </section>
     
     <script src="script.js"></script>
 </body>

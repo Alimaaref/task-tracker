@@ -1,6 +1,12 @@
 const input = document.querySelector('.input')
 const EnterBtn = document.querySelector('.enter-btn')
 const taskContainer = document.querySelector('.task-container')
+const time = document.getElementById('time')
+const startBtn = document.getElementById('Start')
+const stopBtn = document.getElementById('Stop')
+const resetBtn = document.getElementById('Reset')
+
+
 input.addEventListener('keyup',(event)=>{
     /*const writenTask = event.target.value.trim();*/
     const writenTask = input.value.trim();
@@ -59,3 +65,38 @@ checkbox.forEach(box =>{
     })
 })
 
+// pomodor logic will start here
+let fulltime = 1500;
+let startInterval;
+startBtn.addEventListener('click',()=>{
+    startInterval = setInterval(startTime,1000)
+    startBtn.disabled = true
+    
+});
+
+stopBtn.addEventListener('click',stopTime);
+
+resetBtn.addEventListener('click',resetTime);
+
+let min = Math.floor(fulltime / 60)
+let second = fulltime % 60
+
+
+function startTime(){
+    fulltime = fulltime - 1
+    min = Math.floor(fulltime / 60)
+    second = fulltime % 60
+    time.innerHTML = `${String(min).padStart(2, '0')}:${String(second).padStart(2, '0')}`;
+}
+
+function stopTime(){
+    clearInterval(startInterval)
+    startBtn.disabled= false
+}
+
+function resetTime(){
+    fulltime = 1500
+    time.innerHTML = `25:00`
+    clearInterval(startInterval)
+    startBtn.disabled = false
+}
