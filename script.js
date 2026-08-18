@@ -66,6 +66,7 @@ checkbox.forEach(box =>{
 })
 
 // pomodor logic will start here
+//----pomodoro-------
 let fulltime = 1500;
 let startInterval;
 startBtn.addEventListener('click',()=>{
