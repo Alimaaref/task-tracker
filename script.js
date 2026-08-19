@@ -6,6 +6,7 @@ const startBtn = document.getElementById('Start')
 const stopBtn = document.getElementById('Stop')
 const resetBtn = document.getElementById('Reset')
 
+//task tracker logic start her:)
 
 input.addEventListener('keyup',(event)=>{
     /*const writenTask = event.target.value.trim();*/
@@ -67,7 +68,7 @@ checkbox.forEach(box =>{
 
 // pomodor logic will start here
 //----pomodoro-------
-let fulltime = 1500;
+let fulltime = 3;
 let startInterval;
 startBtn.addEventListener('click',()=>{
     startInterval = setInterval(startTime,1000)
@@ -81,10 +82,21 @@ resetBtn.addEventListener('click',resetTime);
 
 let min = Math.floor(fulltime / 60)
 let second = fulltime % 60
-
+time.innerHTML = `${String(min).padStart(2, '0')}:${String(second).padStart(2, '0')}`;
 
 function startTime(){
     fulltime = fulltime - 1
+    if (fulltime < 0){
+        alert('you complete 25m pomodoro seccusfully!')
+        fulltime = 1500
+        min = Math.floor(fulltime / 60)
+        second = fulltime % 60
+        time.innerHTML = `${String(min).padStart(2, '0')}:${String(second).padStart(2, '0')}`;
+        clearInterval(startInterval)
+        startBtn.disabled = false
+        return;
+        
+    }
     min = Math.floor(fulltime / 60)
     second = fulltime % 60
     time.innerHTML = `${String(min).padStart(2, '0')}:${String(second).padStart(2, '0')}`;
@@ -97,7 +109,9 @@ function stopTime(){
 
 function resetTime(){
     fulltime = 1500
-    time.innerHTML = `25:00`
+    min = Math.floor(fulltime / 60)
+    second = fulltime % 60
+    time.innerHTML = `${min}:${second == 0 ? '00' : second}`
     clearInterval(startInterval)
     startBtn.disabled = false
 }
