@@ -290,6 +290,48 @@ h1 {
     transform: translateY(-5px);
 }
 
+/* analysis*/
+
+#analysis{
+    height: 100vh;
+    background-color: wheat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5rem;
+
+}
+
+.analysis-task{
+    width: 400px;
+    height: 400px;
+    background-color: #7F8CAA;
+    border-radius: 15px;
+    position: relative;
+}
+.analysis-task h3{
+    position: absolute;
+    top: 5px;
+    color: white;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+    text-wrap: nowrap;
+}
+
+.analysis-task output{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50% , -50%);
+    font-size:3.5rem;
+    color: white;
+}
+.analysis-task .mint{
+    font-size: 2rem;
+}
+
+
 
 
 

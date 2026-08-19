@@ -5,6 +5,9 @@ const time = document.getElementById('time')
 const startBtn = document.getElementById('Start')
 const stopBtn = document.getElementById('Stop')
 const resetBtn = document.getElementById('Reset')
+//analysis btn
+const numberTask = document.querySelector('.number-task')
+const timeSpend = document.getElementById('timespend')
 
 //task tracker logic start her:)
 
@@ -35,6 +38,12 @@ function taskTracker(text){
     input.type = 'checkbox'
     input.addEventListener('change', function() {
         this.parentElement.classList.toggle('complete-task');
+        if (this.checked){
+            taskCounter();
+        }
+        else{
+            taskCounterLess();  
+        }
     });
     const p = document.createElement('p')
     p.className = 'task-p'
@@ -63,12 +72,20 @@ const checkbox = document.querySelectorAll('.checkbox')
 checkbox.forEach(box =>{
     box.addEventListener('change',()=>{
         box.parentElement.classList.toggle('complete-task')
+        if (box.checked){
+            taskCounter();
+        }
+        else{
+            taskCounterLess();  
+        }
     })
 })
 
 // pomodor logic will start here
 //----pomodoro-------
-let fulltime = 3;
+
+
+let fulltime = 1500;
 let startInterval;
 startBtn.addEventListener('click',()=>{
     startInterval = setInterval(startTime,1000)
@@ -94,8 +111,8 @@ function startTime(){
         time.innerHTML = `${String(min).padStart(2, '0')}:${String(second).padStart(2, '0')}`;
         clearInterval(startInterval)
         startBtn.disabled = false
-        return;
-        
+        pomodoroCounter()
+        return;    
     }
     min = Math.floor(fulltime / 60)
     second = fulltime % 60
@@ -114,4 +131,21 @@ function resetTime(){
     time.innerHTML = `${min}:${second == 0 ? '00' : second}`
     clearInterval(startInterval)
     startBtn.disabled = false
+}
+
+let c = 0;
+numberTask.innerHTML = `<strong>${c}</strong>`
+function taskCounter(){
+    c = c + 1
+    numberTask.innerHTML = `<strong>${c}</strong>`
+}
+function taskCounterLess(){
+    c = c - 1 
+    numberTask.innerHTML = `<strong>${c}</strong>`
+}
+
+timeSpend.innerText = 0
+function pomodoroCounter(){
+    timeSpend.innerText =  +timeSpend.innerText + 25
+
 }
