@@ -8,8 +8,14 @@ const resetBtn = document.getElementById('Reset')
 //analysis btn
 const numberTask = document.querySelector('.number-task')
 const timeSpend = document.getElementById('timespend')
-
+const modeBtn = document.querySelector('.mode-btn')
 //task tracker logic start her:)
+
+
+modeBtn.addEventListener('click',()=>{
+    document.body.classList.toggle('darkmode')
+})
+
 
 input.addEventListener('keyup',(event)=>{
     /*const writenTask = event.target.value.trim();*/
@@ -149,3 +155,6 @@ function pomodoroCounter(){
     timeSpend.innerText =  +timeSpend.innerText + 25
 
 }
+
+
+

@@ -1,12 +1,24 @@
-/*:root{
-    --color-red:#f90f2e;
+:root{
+    --purple1:#2E073F;
+    --purple2:#7A1CAC;
+    --purple3:#AD49E1;
+    --purple4:#EBD3F8;
 }
-*/
+
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: 'poppins';
+}
+
+.darkmode{
+    --purple3: #2E073F;
+    --purple4: #AD49E1;
+    --purple1: #EBD3F8; 
+    
+    
+
 }
 
 body{
@@ -18,36 +30,64 @@ body{
 
 .sidebar{
     height: 60vh;
-    
     position: fixed;
-
     width: 140px;
-    background-color: #7F8CAA;
+    background-color: var(--purple4);
     left: 20px;
     top: 50%;
     transform: translateY(-50%);
     border-radius: 25px;
     z-index: 1000;
+    overflow: hidden;
     
 }
 
- .sidebar nav{
+.sidebar button{
     position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translatex(-50%);
+    padding: 1rem;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    background-color: var(--purple3);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+}
+.mode-btn .fa-sun{
+    display: none;
+
+}
+
+.darkmode .mode-btn .fa-sun{
+    display: block;
+}
+
+.darkmode .mode-btn .fa-moon{
+    display: none;  
+}
+
+ .sidebar nav{
+    position: relative;
     left: 50%;
     top: 50%;
     transform: translate(-50% , -50%);
     width: 100px;
     
-    
-
 }
+
 
 .sidebar ul{
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    gap: 150px;
+    gap: 90px;
     list-style: none;
 }
 
@@ -55,8 +95,8 @@ body{
 
 .sidebar nav ul li a{
     text-decoration: none;
-    color:white;
-    background-color: #7F8CAA;
+    color:black;
+    /*background-color: var(--light-purple);*/
     padding: 10px;
     border-radius: 10px;
     transition: all 0.3s ease;
@@ -64,12 +104,17 @@ body{
     scale: 0.95;
 }
 .sidebar nav ul li a:hover{
-    background-color: rgb(134, 139, 228);
+    background-color: var(--purple3);
     transform: scale(1.1);
     opacity: 0.9;
 
 }
+ body.darkmode .sidebar nav ul li a:hover{
+    background-color: var(--purple1);
+ }
 
+
+/*hero design*/
 
 .hero {
     height: 100vh;
@@ -89,7 +134,8 @@ body{
     content: '';
     position:absolute;
     inset: 0;
-    background-color: rgba(72, 73, 110, 0.806);
+    background-color: var(--purple3);
+    opacity: 0.9;
 }
 
 .hero-content{
@@ -107,20 +153,22 @@ body{
 .hero-content p{
     font-size: 1.1rem;
     color: white;
-    margin-top: -2rem;
+    margin-top: 0rem;
     letter-spacing: 0.2rem;
 }
 
+/*task*/
+
 #task-section{
     height: 100vh;
-    background-color: wheat;
+    background-color: var(--purple3);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .task-main-container {
-    background-color: #B8CFCE;
+    background-color: var(--purple4);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -132,12 +180,15 @@ body{
 
 }
 
-h1 {
+.task-main-container h1 {
     font-size: 2rem;
     margin: -30px 10px 40px;
     text-wrap: nowrap;
-    color: #333446;
+    color: #000;
 }
+ .darkmode .task-main-container h1{
+    color: #fff;
+ }
 
 .input-container{
     position: relative;
@@ -153,7 +204,7 @@ h1 {
     width: 100%;
     height: 100%;
     border-radius: 10px;
-    border: 2px solid #7F8CAA;
+    border: 2px solid var(--purple3);
     padding: 5px;
     
 }
@@ -172,8 +223,8 @@ h1 {
     width: 45px;
     border-radius:7px;
     border:none ;
-    background-color: #7F8CAA;
-    color: #000;
+    background-color: var(--purple3);
+    color: #fff;
 }
 
 .task-container{
@@ -217,10 +268,10 @@ h1 {
     transform: translateY(-50%);
     border-radius: 5px;
     border: none;
-    background-color: #7F8CAA;
+    background-color: var(--purple3);
     padding: 3px;
     cursor: pointer;
-    color: #000;
+    color: #fff;
 }
 
 .complete-task p {
@@ -229,24 +280,26 @@ h1 {
     color: #999;
 }
 
+/*pomodoro*/
+
 #pomodoro{
     height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: wheat;
+    background-color: var(--purple3);
 }
 
 .pomodoro-container{
     width: 600px;
     min-height: 450px;
-    background-color: #7F8CAA;
+    background-color: var(--purple4);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
     gap: 2rem;
-    border-radius: 10px;
+    border-radius: 20px;
 }
 
 .buttons{
@@ -259,20 +312,33 @@ h1 {
 
 .pomodoro-container h3{
     font-size: 2rem;
-    color:  white;
+    color:  #000;
+}
+
+.darkmode .pomodoro-container h3{
+    color: #fff;
 }
 
 .pomodoro-container hr{
     width: 80%;
     height: 5px;
-    background-color: white;
+    background-color: #000;
     border: none;
     border-radius: 5px;
 }
+.darkmode .pomodoro-container hr{
+    background-color: var(--purple2);
+}
+
 
 #time{
-    font-size: 3rem;
-    color:red;
+    font-size: 4rem;
+    color:var(--purple3);
+    font-family: inherit;
+}
+
+.darkmode #time{
+    color: #fff;
 }
 
 .btn{
@@ -281,7 +347,7 @@ h1 {
  box-shadow: 5px 5px  5px 1px rgba(0, 0, 0, 0.1);
  color: white;
  font-size: 15px;
- background-color: #333446;
+ background-color: var(--purple2);
  border-radius: 15px;
  cursor: pointer;
  transition: transform 0.3s ease;
@@ -294,7 +360,7 @@ h1 {
 
 #analysis{
     height: 100vh;
-    background-color: wheat;
+    background-color:var(--purple3);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -305,14 +371,14 @@ h1 {
 .analysis-task{
     width: 400px;
     height: 400px;
-    background-color: #7F8CAA;
-    border-radius: 15px;
+    background-color: var(--purple4);
+    border-radius: 20px;
     position: relative;
 }
 .analysis-task h3{
     position: absolute;
     top: 5px;
-    color: white;
+    color: var(--purple1);
     left: 50%;
     transform: translateX(-50%);
     font-size: 2rem;
@@ -325,7 +391,7 @@ h1 {
     top: 50%;
     transform: translate(-50% , -50%);
     font-size:3.5rem;
-    color: white;
+    color: var(--purple1);
 }
 .analysis-task .mint{
     font-size: 2rem;
