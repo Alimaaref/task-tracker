@@ -90,7 +90,7 @@ Task-Tracker/
 1. Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git https://github.com/Alimaaref/task-tracker
 ```
 
 2. Open the project folder.
