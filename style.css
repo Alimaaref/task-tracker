@@ -371,7 +371,7 @@ body{
 }
 
 .analysis-task{
-    width: min(400px,100%);
+    width: min(400px,80%);
     height: 400px;
     background-color: var(--purple4);
     border-radius: 20px;
@@ -419,12 +419,13 @@ body{
         transform: translatex(-50%);
         border-radius: 10px;
         overflow: hidden;
+        box-shadow:3px 3px 4px 1px rgba(0, 0, 0, 0.3);
     }
     .sidebar button{
         top: 50%;
         transform: translateY(-50%);
-        left: 5px;
-        font-size: 0.8rem;
+        left: 15px;
+        font-size: 1.2rem;
         padding: 10px;
         
     }
@@ -438,6 +439,63 @@ body{
         margin-left: 2rem;
         
     }
+    .task-main-container{
+        width: min(400px , 80%);
+        min-height: 300px;
+    }
+    .task-main-container h1{
+        font-size: 1.5rem;
+    }
+   .tasks{
+    margin: 10px 10px 10px;
+    position: relative;
+    width:350px;
+    height: 20px;
+   }
+   .task-p {
+       position: absolute;
+       left: 25px;
+       top: 50%;
+       transform: translateY(-50%);
+       transition: all 0.3s ease;
+
+   }
+    .delete-btn {
+        position: absolute;
+        right: 2px;
+        top: 50%;
+        transform: translateY(-50%);
+        border-radius: 5px;
+        border: none;
+        background-color: var(--purple3);
+        padding: 3px;
+        cursor: pointer;
+        color: #fff;
+    }
+
+    #analysis{
+        gap: 15px;
+        flex-direction: column;
+    }
+    .analysis-task{
+        width: 300px;
+        height: 300px;
+        
+    }
+    .analysis-task h3{
+        font-size: 1.5rem;
+    }
+
+    /*pomodoro*/
+    .pomodoro-container{
+        width: min(400px,80%);
+        min-height: 300px;
+        gap: 1rem;
+    }
+    .pomodoro-container h3{
+        font-size:1.7rem; ;
+    }
+   
     
 
     
